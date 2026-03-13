@@ -1,0 +1,1532 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+    span.s2 {font: 12.0px 'Lucida Grande'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="vi"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"/&gt;</p>
+<p class="p1">&lt;!-- Thêm viewport-fit=cover để tràn viền 20:9 trên OPPO Reno11 --&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/&gt;</p>
+<p class="p1">&lt;title&gt;Bản Đồ Ý Thức&lt;/title&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/&gt;</p>
+<p class="p1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;!-- Thư viện Đăng nhập Google --&gt;</p>
+<p class="p1">&lt;script src="https://accounts.google.com/gsi/client" async defer&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}</p>
+<p class="p1">html{font-size:16px;-webkit-tap-highlight-color:transparent;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* 1. TỐI ƯU HIỂN THỊ MACBOOK (Desktop) VÀ MOBILE */</p>
+<p class="p1">body {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background-color: #0b0f19;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'Crimson Text',Georgia,serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:#e6edf3;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* =========================================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>GIAO DIỆN MÀN HÌNH ĐĂNG NHẬP</p>
+<p class="p1">========================================= */</p>
+<p class="p1">#login-screen {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: fixed; top: 0; left: 0; right: 0; bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg,#1C1A4A 0%,#2B296D 50%,#151436 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display: flex; flex-direction: column; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>z-index: 99999;</p>
+<p class="p1">}</p>
+<p class="p1">.login-box {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding: 40px 30px; border-radius: 20px; text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 90%; width: 360px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow: 0 20px 40px rgba(0,0,0,0.5);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>backdrop-filter: blur(10px);</p>
+<p class="p1">}</p>
+<p class="p1">.login-icon { font-size: 60px; margin-bottom: 20px; line-height: 1; filter: drop-shadow(0 0 20px rgba(0,167,157,0.5)); }</p>
+<p class="p1">.login-title { font-family: 'Space Mono', monospace; font-size: 20px; color: #FFD400; margin-bottom: 10px; letter-spacing: 1px; }</p>
+<p class="p1">.login-desc { font-size: 15px; color: rgba(255,255,255,0.7); margin-bottom: 30px; line-height: 1.5; }</p>
+<p class="p1">#login-error { color: #f85149; font-size: 13px; font-family: 'Space Mono', monospace; margin-top: 20px; display: none; background: rgba(248,81,73,0.1); padding: 10px; border-radius: 8px;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Ẩn app chính ban đầu */</p>
+<p class="p1">#main-app-content { display: none; width: 100%; }</p>
+<p class="p2"><br></p>
+<p class="p1">/* KHUNG ỨNG DỤNG FULL MÀN HÌNH 100% */</p>
+<p class="p1">.app-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>max-width: 100%;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background: linear-gradient(135deg,#1C1A4A 0%,#2B296D 50%,#151436 100%);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom:calc(80px + env(safe-area-inset-bottom));</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:#1C1A4A;}::-webkit-scrollbar-thumb{background:#00A79D;border-radius:3px;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Inputs &amp; Textareas */</p>
+<p class="p1">input[type="text"], input[type="date"], input[type="time"], textarea, select {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:'Crimson Text',Georgia,serif;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:11px 13px;color:#fff;font-size:16px;outline:none;width:100%;transition:border-color .2s;</p>
+<p class="p1">}</p>
+<p class="p1">input:focus,textarea:focus,select:focus{border-color:#00A79D;}</p>
+<p class="p1">textarea{resize:vertical;line-height:1.6;}</p>
+<p class="p1">select option {background: #2B296D; color: #fff;}</p>
+<p class="p1">button{cursor:pointer;font-family:'Space Mono',monospace;transition:all .2s;border:none;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Checkbox Styles */</p>
+<p class="p1">.chk-group { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; margin-bottom: 12px; background: rgba(0,0,0,0.15); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); }</p>
+<p class="p1">.chk-item { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: #e6edf3; cursor: pointer; line-height: 1.4; }</p>
+<p class="p1">.chk-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: #00A79D; cursor: pointer; margin-top: 2px; flex-shrink: 0; }</p>
+<p class="p2"><br></p>
+<p class="p1">/* Animations */</p>
+<p class="p1">@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}</p>
+<p class="p1">@keyframes pop{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}</p>
+<p class="p1">.fade-in{animation:fadeIn .3s ease forwards;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Custom Modal */</p>
+<p class="p1">#custom-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.8);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(5px);}</p>
+<p class="p1">.modal-content{background:#2B296D;border:1px solid #00A79D;padding:24px;border-radius:12px;max-width:320px;width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.8);animation:pop 0.3s ease;}</p>
+<p class="p1">.modal-msg{margin-bottom:24px;color:#fff;font-size:15px;font-family:'Space Mono',monospace; line-height:1.5;}</p>
+<p class="p1">.modal-btns{display:flex;gap:12px;justify-content:center;}</p>
+<p class="p1">.m-btn{padding:10px 20px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;flex:1;}</p>
+<p class="p1">.m-btn-ok{background:#00A79D;color:white;border:none;}</p>
+<p class="p1">.m-btn-cancel{background:transparent;border:1px solid rgba(255,255,255,0.4);color:#e6edf3;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Header - Căn chỉnh linh hoạt, xử lý Camera OPPO */</p>
+<p class="p1">#header{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:rgba(255,255,255,0.02);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-bottom:1px solid rgba(255,255,255,0.05);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:calc(16px + env(safe-area-inset-top)) 20px 16px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;align-items:center;justify-content:space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:sticky;top:0;z-index:100;backdrop-filter:blur(15px);</p>
+<p class="p1">}</p>
+<p class="p1">#header h1{font-family:'Space Mono',monospace;font-size:14px;color:#FFD400;letter-spacing:1px; display: flex; flex-direction: column; gap: 4px;}</p>
+<p class="p1">#btn-new{background:#00A79D;color:white;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.5px;}</p>
+<p class="p1">#btn-new:hover{background:#008f86;}</p>
+<p class="p1">#btn-back{background:transparent;color:#00A79D;font-size:20px;padding:4px 10px;border-radius:6px;margin-right:6px;}</p>
+<p class="p1">#btn-logout{background:rgba(248,81,73,0.1);color:#f85149;border:1px solid rgba(248,81,73,0.3);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:bold;font-family:'Space Mono',monospace; margin-left: 10px; cursor:pointer;}</p>
+<p class="p1">#btn-logout:hover{background:rgba(248,81,73,0.2);}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Bottom Nav - Tràn viền dưới 100% */</p>
+<p class="p1">#bottom-nav{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>position:fixed;bottom:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%; max-width:100%; left:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:rgba(43,41,109,0.95);border-top:1px solid rgba(255,255,255,0.05);display:flex;z-index:100;backdrop-filter:blur(15px);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom:env(safe-area-inset-bottom);</p>
+<p class="p1">}</p>
+<p class="p1">.nav-btn{flex:1;padding:12px 4px 10px;background:transparent;color:rgba(255,255,255,0.5);font-size:10px;font-family:'Space Mono',monospace;letter-spacing:.5px;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid rgba(255,255,255,0.05);}</p>
+<p class="p1">.nav-btn:last-child{border-right:none;}</p>
+<p class="p1">.nav-btn .nav-icon{font-size:20px; filter:grayscale(100%); transition:all 0.3s;}</p>
+<p class="p1">.nav-btn.active{color:#FFD400;}</p>
+<p class="p1">.nav-btn.active .nav-icon{filter:grayscale(0) drop-shadow(0 0 6px rgba(255,212,0,0.6));}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Nội dung App */</p>
+<p class="p1">#app{padding:20px 14px 20px;}</p>
+<p class="p1">.view{display:none;}.view.active{display:block;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Thống kê - Mặc định mobile 2 cột */</p>
+<p class="p1">.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}</p>
+<p class="p1">.stat-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 10px;text-align:center;}</p>
+<p class="p1">.stat-num{font-family:'Space Mono',monospace;font-size:22px;color:#FDB913;font-weight:700;margin:4px 0;}</p>
+<p class="p1">.stat-label{font-size:11px;color:rgba(255,255,255,0.7); letter-spacing:0.5px;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Danh sách nhật ký */</p>
+<p class="p1">.search-wrap{margin-bottom:16px;}</p>
+<p class="p1">.entry-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 18px;margin-bottom:12px;cursor:pointer;transition:all .2s;}</p>
+<p class="p1">.entry-card:hover{background:rgba(255,255,255,0.06); border-color:rgba(0,167,157,0.5); transform:translateY(-2px);}</p>
+<p class="p1">.entry-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}</p>
+<p class="p1">.intensity-badge{border-radius:20px;padding:3px 10px;font-size:11px;font-family:'Space Mono',monospace;font-weight:700;display:flex;align-items:center;gap:4px;}</p>
+<p class="p1">.entry-time{font-size:12px;color:rgba(255,255,255,0.5);}</p>
+<p class="p1">.entry-context{font-size:15px;color:#fff;font-weight:600;margin-bottom:6px; line-height:1.4;}</p>
+<p class="p1">.entry-loc{font-size:12px;color:rgba(255,255,255,0.6); margin-bottom: 6px; display:block;}</p>
+<p class="p1">.entry-preview{margin-top:10px;font-size:14.5px;color:rgba(255,255,255,0.8);font-style:italic;line-height:1.6; border-left:3px solid #00A79D; padding-left:12px;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Forms */</p>
+<p class="p1">.section-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:16px;}</p>
+<p class="p1">.section-title{font-family:'Space Mono',monospace;font-size:13px;color:#FFD400;letter-spacing:1px;display:block;margin-bottom:14px; font-weight:bold;}</p>
+<p class="p1">.field-label{font-size:14px;color:#e6edf3;margin-bottom:6px;display:block; font-weight:600;}</p>
+<p class="p1">.field-group{margin-bottom:14px;}.field-group:last-child{margin-bottom:0;}</p>
+<p class="p1">.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* HAWKINS SCALE BUTTONS */</p>
+<p class="p1">#intensity-row{display:flex;gap:6px; margin-bottom:15px;}</p>
+<p class="p1">.fire-btn{flex:1;padding:12px 2px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:rgba(0,0,0,0.3);font-size:20px;transition:all .2s; display:flex; flex-direction:column; align-items:center; gap:6px;}</p>
+<p class="p1">.fire-btn .hz{font-size:12px; font-family:'Space Mono',monospace; font-weight:bold; letter-spacing:0.5px; color:#fff;}</p>
+<p class="p1">.fire-btn .lbl{font-size:9px; font-family:'Space Mono',monospace; opacity:0.8; line-height:1.2; color:#fff;}</p>
+<p class="p1">#intensity-label{text-align:center;margin-top:10px;font-family:'Space Mono',monospace;font-size:14px;font-weight:700; padding:8px; border-radius:8px; background:rgba(255,255,255,0.05);}</p>
+<p class="p2"><br></p>
+<p class="p1">/* KIẾN TẠO KHÔNG GIAN */</p>
+<p class="p1">.act-highlight {background: rgba(0,167,157,0.1); border: 1px solid rgba(0,167,157,0.4); padding: 20px; border-radius: 12px; margin-top: 18px;}</p>
+<p class="p1">.act-highlight p { margin-top: 0; margin-bottom: 12px; color: #fff; font-size: 15px; line-height: 1.6; }</p>
+<p class="p1">.act-highlight p:last-child { margin-bottom: 0; }</p>
+<p class="p1">.act-highlight input[type="text"] { background: rgba(0,0,0,0.2); border: 1px solid rgba(255,212,0,0.3); font-size: 15px; padding: 10px; margin-top: 6px;}</p>
+<p class="p1">.act-highlight input[type="text"]:focus { border-color: #FFD400; background: rgba(0,0,0,0.4); }</p>
+<p class="p1">.lbl-energy-state { letter-spacing: 0.5px; font-weight:bold; color:#FFD400; }</p>
+<p class="p2"><br></p>
+<p class="p1">.lesson-card {background: rgba(253, 185, 19, 0.05); border: 1px solid rgba(253, 185, 19, 0.3);}</p>
+<p class="p1">.lesson-card .section-title {color: #FDB913;}</p>
+<p class="p2"><br></p>
+<p class="p1">#btn-submit{width:100%;padding:16px;background:#00A79D;border:none;border-radius:10px;color:white;font-size:15px;font-weight:700;letter-spacing:1px;margin-top:8px; font-family:'Space Mono',monospace;}</p>
+<p class="p2"><br></p>
+<p class="p1">.detail-section{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.05);}</p>
+<p class="p1">.detail-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}</p>
+<p class="p1">.detail-field-label{font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:6px;font-family:'Space Mono',monospace; letter-spacing: 1px; font-weight:bold;}</p>
+<p class="p1">.detail-value{font-size:16px;color:#fff;font-weight:600;}</p>
+<p class="p1">.detail-text{font-size:15.5px;color:rgba(255,255,255,0.85);line-height:1.7; white-space: pre-wrap;}</p>
+<p class="p1">.detail-and-box{background:rgba(0,167,157,0.15); border-left:4px solid #00A79D; padding:16px; border-radius:0 8px 8px 0; margin-top:10px;}</p>
+<p class="p1">.detail-and-text{font-size:15px;color:#fff;line-height:1.7; white-space: pre-wrap; margin-bottom: 8px;}</p>
+<p class="p2"><br></p>
+<p class="p1">.lesson-box {background:rgba(253, 185, 19, 0.1); padding:12px 15px; border-radius:8px; margin-bottom:10px;}</p>
+<p class="p1">.lesson-box .l-title {font-family:'Space Mono', monospace; font-size:12px; color:#FDB913; margin-bottom:4px; font-weight:bold;}</p>
+<p class="p1">.lesson-box .l-content {font-size:15px; color:#fff; word-break: break-word;}</p>
+<p class="p2"><br></p>
+<p class="p1">#btn-delete{width:100%;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.2);border-radius:10px;color:#FDB913;font-size:14px;margin-top:0; font-family:'Space Mono',monospace; font-weight:bold;}</p>
+<p class="p2"><br></p>
+<p class="p1">.analytics-title{font-family:'Space Mono',monospace;font-size:12px;color:#FFD400;letter-spacing:1px;margin-bottom:14px;display:block; font-weight:bold;}</p>
+<p class="p1">.chart-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;margin-bottom:16px;}</p>
+<p class="p1">.chart-wrap{position:relative;height:240px;}</p>
+<p class="p1">.rank-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(255,255,255,0.02);border-radius:8px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.05);}</p>
+<p class="p1">.rank-num{font-family:'Space Mono',monospace;font-size:13px;color:rgba(255,255,255,0.5);width:24px;text-align:center;}</p>
+<p class="p1">.rank-name{flex:1;font-size:15px;color:#fff;font-weight:600;}</p>
+<p class="p1">.rank-bar-wrap{width:80px;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;}</p>
+<p class="p1">.rank-bar{height:100%;border-radius:3px;transition:width .6s ease;}</p>
+<p class="p1">.rank-count{font-family:'Space Mono',monospace;font-size:12px;color:#FDB913;margin-left:4px; width: 35px; text-align:right;}</p>
+<p class="p2"><br></p>
+<p class="p1">#analytics-charts { display: grid; grid-template-columns: 1fr; gap: 16px; }</p>
+<p class="p2"><br></p>
+<p class="p1">.export-btn{width:100%; padding:16px 10px;border-radius:10px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.5px; background:rgba(0,167,157,0.2);border:1px solid #00A79D;color:#FFD400; font-family:'Space Mono',monospace; margin-bottom:10px;}</p>
+<p class="p1">.backup-btn { background:rgba(253, 185, 19, 0.15); border-color:#FDB913; color:#FDB913; }</p>
+<p class="p2"><br></p>
+<p class="p1">#empty{text-align:center;padding:60px 20px;}</p>
+<p class="p1">#empty .ei{font-size:48px;margin-bottom:16px;}</p>
+<p class="p1">#empty p{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.7;}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ==========================================================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>CSS TỐI ƯU CHO MÀN HÌNH MACBOOK / MÀN HÌNH LỚN</p>
+<p class="p1">========================================================== */</p>
+<p class="p1">@media(min-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#app { max-width: 1400px; margin: 0 auto; padding: 40px 30px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stats-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat-card { padding: 24px 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.stat-num { font-size: 28px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#entry-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; align-items: start; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.entry-card { margin-bottom: 0; height: 100%; display: flex; flex-direction: column; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#analytics-charts { grid-template-columns: 1fr 1fr; gap: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#analytics-charts &gt; .section-card { grid-column: 1 / -1; margin-top: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#view-form, #view-detail { max-width: 800px; margin: 0 auto; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.two-col { gap: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-card { padding: 32px; margin-bottom: 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#header { padding: 20px 40px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#header h1 { font-size: 18px; flex-direction: row; align-items: center; gap: 16px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#header p { font-size: 13px; margin-top:0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#btn-new { font-size: 14px; padding: 12px 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#btn-logout { font-size: 14px; padding: 12px 24px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-btn { font-size: 12px; padding: 16px; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.nav-icon { font-size: 24px; }</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ==========================================================</p>
+<p class="p1"><span class="Apple-converted-space">   </span>CSS TỐI ƯU CHO MOBILE (OPPO RENO 11)</p>
+<p class="p1">========================================================== */</p>
+<p class="p1">@media(max-width: 768px){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.app-wrapper { max-width: 100%; border-radius: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#header, #bottom-nav { border-radius: 0; max-width: 100%; }</p>
+<p class="p1">}</p>
+<p class="p1">@media(max-width: 480px){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#header{padding:calc(12px + env(safe-area-inset-top)) 14px 12px;}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>#header h1{font-size:12px;} #header p{font-size:10px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#app{padding:15px 12px 20px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.two-col{grid-template-columns:1fr; gap: 12px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.section-card, .chart-card, .entry-card{padding:16px 14px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.fire-btn{padding:8px 1px;}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>.fire-btn .hz{font-size:10px;} .fire-btn .lbl{font-size:8px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.act-highlight input[type="text"] { width: 100% !important; margin-left:0 !important; }</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- MÀN HÌNH ĐĂNG NHẬP --&gt;</p>
+<p class="p1">&lt;div id="login-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="login-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="login-icon"&gt;<span class="s1">🧘</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="login-title"&gt;BẢN ĐỒ Ý THỨC&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="login-desc"&gt;Khu vực lưu trữ cá nhân. Vui lòng xác thực danh tính để tiếp tục.&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Nút Đăng nhập Google đã gắp Client ID --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="g_id_onload"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-client_id="651127583945-ngojsub8s894f70vu2mbidi8cblfsd7b.apps.googleusercontent.com"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-context="signin"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-ux_mode="popup"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-callback="handleCredentialResponse"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-auto_prompt="false"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="g_id_signin"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-type="standard"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-shape="rectangular"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-theme="outline"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-text="signin_with"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-size="large"</p>
+<p class="p1"><span class="Apple-converted-space">             </span>data-logo_alignment="left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="login-error"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- KHUNG ỨNG DỤNG CHÍNH (ẨN ĐI CHO ĐẾN KHI ĐĂNG NHẬP THÀNH CÔNG) --&gt;</p>
+<p class="p1">&lt;div id="main-app-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="custom-modal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="modal-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="modal-msg" class="modal-msg"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="modal-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="modal-cancel" class="m-btn m-btn-cancel"&gt;Hủy&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="modal-ok" class="m-btn m-btn-ok"&gt;OK&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="display:flex;align-items:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="btn-back" onclick="goBack()" style="display:none"&gt;<span class="s2">←</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Bản Đồ Ý Thức</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="sync-status" style="font-size:10px; color:#FDB913; font-family: 'Segoe UI', sans-serif;"&gt;Đang chờ dữ liệu...&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="display: flex; align-items: center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button id="btn-new" onclick="showForm()"&gt;+ Nhận biết&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button id="btn-logout" onclick="logoutApp()"&gt;Thoát&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="app"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- LIST VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="view-list" class="view active"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stats-grid" id="stats" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-label"&gt;<span class="s1">🔥</span> Chuỗi liên tục&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-num" id="stat-streak"&gt;0 ngày&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-label"&gt;<span class="s1">📚</span> Tổng ghi chép&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-num" id="stat-total"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-label"&gt;Tần số tuần&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-num" id="stat-week-score"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="stat-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-label"&gt;Tần số tháng&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-num" id="stat-month-score"&gt;-&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="search-wrap" id="search-wrap" style="display:none; background:rgba(255,255,255,0.02); padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,0.05);"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input type="text" id="search-input" placeholder="<span class="s1">🔍</span> Tìm theo lĩnh vực, người, sự kiện..." oninput="debounce(renderList, 300)()"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div style="display:flex; gap:8px; margin-top:10px; align-items:center;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;span style="font-size:12px; color:rgba(255,255,255,0.5);"&gt;Từ:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;input type="date" id="search-date-start" onchange="renderList()" style="flex:1; padding:8px 10px; font-size:14px;"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;span style="font-size:12px; color:rgba(255,255,255,0.5);"&gt;Đến:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;input type="date" id="search-date-end" onchange="renderList()" style="flex:1; padding:8px 10px; font-size:14px;"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="entry-list"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="empty" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="ei"&gt;<span class="s1">🧘</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p&gt;Chưa có khoảng lặng nào được ghi nhận.&lt;br/&gt;Bấm &lt;strong style="color:#00A79D"&gt;+ Nhận biết&lt;/strong&gt; để bắt đầu quan sát.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- FORM VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="view-form" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="section-title"&gt;<span class="s1">✨</span> Thang đo năng lượng (Hawkins)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="intensity-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="fire-btn" onclick="setIntensity(1)" data-n="1"&gt;<span class="s1">🥀</span>&lt;span class="hz"&gt;&lt; 100&lt;/span&gt;&lt;span class="lbl"&gt;Buồn bã&lt;br&gt;Bế tắc&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="fire-btn" onclick="setIntensity(2)" data-n="2"&gt;<span class="s1">🌑</span>&lt;span class="hz"&gt;100-199&lt;/span&gt;&lt;span class="lbl"&gt;Tức giận&lt;br&gt;Khó chịu&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="fire-btn" onclick="setIntensity(3)" data-n="3"&gt;<span class="s1">🌅</span>&lt;span class="hz"&gt;200-350&lt;/span&gt;&lt;span class="lbl"&gt;Can đảm&lt;br&gt;Chấp nhận&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="fire-btn" onclick="setIntensity(4)" data-n="4"&gt;<span class="s1">💖</span>&lt;span class="hz"&gt;500&lt;/span&gt;&lt;span class="lbl"&gt;Tình yêu&lt;br&gt;Biết ơn&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="fire-btn" onclick="setIntensity(5)" data-n="5"&gt;<span class="s1">🌌</span>&lt;span class="hz"&gt;600+&lt;/span&gt;&lt;span class="lbl"&gt;Bình an&lt;br&gt;Sáng suốt&lt;/span&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="intensity-label"&gt;Hãy chọn mức năng lượng hiện tại của bạn&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="section-title"&gt;<span class="s1">📍</span> Bối cảnh&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Với ai?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-person" placeholder="VD: Sếp, Vợ/Chồng, Đồng nghiệp..." oninput="syncBecauseAnd()"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Ở đâu?&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-location" placeholder="VD: Ở nhà, Công ty, Trên đường..."/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="two-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field-group"&gt;&lt;span class="field-label"&gt;Khi nào? (Ngày)&lt;/span&gt;&lt;input type="date" id="f-date"/&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field-group"&gt;&lt;span class="field-label"&gt;Giờ&lt;/span&gt;&lt;input type="time" id="f-time"/&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group" style="margin-top:10px; margin-bottom:0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Lĩnh vực&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-domain" placeholder="Chọn hoặc nhập lĩnh vực..." list="domain-list"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;datalist id="domain-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Công việc"&gt;&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Gia đình"&gt;&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Các mối quan hệ"&gt;&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Phát triển bản thân"&gt;&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Sức khỏe"&gt;&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option value="Tài chính"&gt;&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/datalist&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="section-title"&gt;<span class="s1">👁️</span> Quan sát và kiến tạo&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Điều gì đã xảy ra? (Ai đó đã nói gì, làm gì?)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-event" rows="2" placeholder="Mô tả lại sự việc một cách khách quan..." oninput="syncBecauseAnd()"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Những câu chuyện trong đầu tôi&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-story" rows="2" placeholder="Sự suy diễn, phán xét, dán nhãn..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Phản ứng Thân - Khẩu - Ý&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-reaction" rows="2" placeholder="Cảm giác trên cơ thể, những lời đã nói, hành động phản xạ..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">              </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="act-highlight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p&gt;&lt;strong&gt;Tôi đã giả vờ là:&lt;/strong&gt; Tôi có mức năng lượng &lt;span class="lbl-energy-state"&gt;...&lt;/span&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>VÌ &lt;input type="text" id="f-because" placeholder="...đổ lỗi, biện minh, hoàn cảnh..."/&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p&gt;&lt;strong&gt;Nhưng thực tế là:&lt;/strong&gt; Tôi có mức năng lượng &lt;span class="lbl-energy-state"&gt;...&lt;/span&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>VÀ &lt;input type="text" id="f-and" placeholder="...tôi chọn ghi nhận cảm xúc và bước tiếp..."/&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field-group" style="margin-top: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="field-label" style="color:#FDB913;"&gt;Nguyên nhân là do có LỢI ÍCH (PAYOFF):&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="chk-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="payoff" value="Tôi Đúng / Bạn Sai"&gt; Tôi Đúng / Bạn Sai (I Am Right / You Are Wrong)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="payoff" value="Thống Trị / Tránh Bị Thống Trị"&gt; Thống Trị / Tránh Bị Thống Trị (Dominate / Avoid Domination)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="payoff" value="Thắng / Tránh Bị Thua"&gt; Thắng / Tránh Bị Thua (Win / Avoid Losing)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="payoff" value="Hạ Thấp Người Khác"&gt; Hạ Thấp Người Khác (Diminish Others)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="payoff" value="Tự Biện Minh"&gt; Tự Biện Minh (Self-Justify)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="field-group" style="margin-top: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="field-label" style="color:#FDB913;"&gt;Điều này có ảnh hưởng là: TỔN THẤT (COST)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="chk-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="cost" value="Yêu Thương / Đồng Cảm"&gt; Yêu Thương / Đồng Cảm (Love / At Least Affinity)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="cost" value="Sức Khỏe / An Khang / Sức Sống"&gt; Sức Khỏe / An Khang / Sức Sống (Health / Well-Being / Vitality)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="cost" value="Biểu Đạt Bản Thân"&gt; Biểu Đạt Bản Thân (Self-Expression)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="cost" value="Hạnh Phúc / Niềm Vui"&gt; Hạnh Phúc / Niềm Vui (Happiness / Joy)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;label class="chk-item"&gt;&lt;input type="checkbox" name="cost" value="Sự Mãn Nguyện"&gt; Sự Mãn Nguyện (Self-Fulfillment)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;input type="text" id="f-impact" placeholder="Ghi chú thêm về chi tiết ảnh hưởng..."/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="margin-top:20px;"&gt;&lt;strong&gt;Từ đó, khả năng mới tôi muốn kiến tạo là:&lt;/strong&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-new-poss" placeholder="...góc nhìn mới, giải pháp mới..."/&gt;&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p&gt;&lt;strong&gt;Hành động có thể của tôi là:&lt;/strong&gt;&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-action" placeholder="...bước đi cụ thể tiếp theo..."/&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-card lesson-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="section-title"&gt;<span class="s1">💡</span> Bài học rút ra&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Mindset (Tư duy)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-mindset" rows="2" placeholder="Nhận thức/Tư duy mới nào được hình thành?"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Skillset (Kỹ năng)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-skillset" rows="2" placeholder="Cần rèn luyện thêm kỹ năng gì? (Giao tiếp, Lắng nghe...)"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;Toolset (Công cụ)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;textarea id="f-toolset" rows="2" placeholder="Công cụ/Phương pháp nào sẽ hỗ trợ tôi lần sau?"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="field-group" style="margin-bottom:0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="field-label"&gt;<span class="s1">🔗</span> Link tài liệu (nếu có)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="f-doclink" placeholder="Dán đường link..."/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="btn-submit" onclick="saveEntry()"&gt;<span class="s1">💾</span> LƯU NHẬN THỨC&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- DETAIL VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="view-detail" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-card" id="detail-content"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="height:12px"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="btn-delete" onclick="deleteEntry()"&gt;<span class="s1">🗑️</span> Xóa ghi chép này&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- ANALYTICS VIEW --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="view-analytics" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="analytics-content"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="analytics-title"&gt;<span class="s1">🔍</span> Bộ lọc dữ liệu&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="two-col" style="margin-bottom:12px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="field-group" style="margin-bottom:0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="filter-time" onchange="window.handleTimeFilterChange()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="7"&gt;7 ngày qua&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="14"&gt;14 ngày qua&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="30"&gt;30 ngày qua&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="all"&gt;Toàn bộ thời gian&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="custom"&gt;Tùy chỉnh khoảng ngày...&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="field-group" style="margin-bottom:0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="filter-hawkins" onchange="window.applyFilters()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="all"&gt;Tất cả tần số&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="1"&gt;&lt; 100 (Buồn bã/Bế tắc)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="2"&gt;100-199 (Tức giận/Khó chịu)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="3"&gt;200-350 (Can đảm/Chấp nhận)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="4"&gt;500 (Tình yêu/Biết ơn)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="5"&gt;600+ (Bình an/Sáng suốt)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="custom-date-range" style="display:none; gap:10px; margin-bottom:12px; padding:10px; background:rgba(0,0,0,0.2); border-radius:8px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>&lt;div style="flex:1;"&gt;&lt;span style="font-size:10px; color:#8b949e;"&gt;Từ ngày:&lt;/span&gt;&lt;input type="date" id="filter-start" onchange="window.applyFilters()"/&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                   </span>&lt;div style="flex:1;"&gt;&lt;span style="font-size:10px; color:#8b949e;"&gt;Đến ngày:&lt;/span&gt;&lt;input type="date" id="filter-end" onchange="window.applyFilters()"/&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="two-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="field-group" style="margin-bottom:0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="filter-domain" onchange="window.applyFilters()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="all"&gt;Tất cả lĩnh vực&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="field-group" style="margin-bottom:0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="filter-person" onchange="window.applyFilters()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;option value="all"&gt;Tất cả người liên quan&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">              </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="analytics-empty" class="empty-analytics" style="display:none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="font-size:40px;margin-bottom:12px;"&gt;<span class="s1">📈</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Không có dữ liệu phù hợp với bộ lọc hiện tại.</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">              </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="analytics-charts"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="chart-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="analytics-title"&gt;<span class="s1">🕒</span> Năng lượng trung bình theo khung giờ&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-wrap" style="height:180px;"&gt;&lt;canvas id="chart-hourly"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="chart-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="analytics-title"&gt;<span class="s1">📅</span> Năng lượng trung bình theo thứ trong tuần&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-wrap" style="height:180px;"&gt;&lt;canvas id="chart-weekday"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                  </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="chart-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="analytics-title"&gt;<span class="s1">🌈</span> Phân bổ trạng thái&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-wrap" style="height:200px;"&gt;&lt;canvas id="chart-intensity"&gt;&lt;/canvas&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                  </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="chart-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="analytics-title"&gt;<span class="s1">🎯</span> Lĩnh vực kích hoạt nhiều nhất&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="ranking-domain"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="chart-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="analytics-title"&gt;<span class="s1">👤</span> Người liên quan thường xuyên&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="ranking-person"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                  </span></p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="section-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="export-btn" onclick="exportWord()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;span class="eb-icon"&gt;<span class="s1">📄</span>&lt;/span&gt;XUẤT BÁO CÁO THEO BỘ LỌC (WORD)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- SAO LƯU &amp; KHÔI PHỤC --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="section-card" style="margin-top: 16px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="analytics-title"&gt;<span class="s1">💾</span> SAO LƯU &amp; KHÔI PHỤC DỮ LIỆU&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="two-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="export-btn backup-btn" onclick="backupJSON()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="eb-icon"&gt;<span class="s1">📥</span>&lt;/span&gt;TẢI BẢN SAO LƯU (.JSON)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="file" id="restore-file" accept=".json" style="display:none;" onchange="restoreJSON(event)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="export-btn" onclick="document.getElementById('restore-file').click()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="eb-icon"&gt;<span class="s1">📤</span>&lt;/span&gt;KHÔI PHỤC TỪ FILE</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div id="restore-status" style="margin-top: 10px; font-size: 13px; text-align: center; display: none;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="bottom-nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="nav-btn active" id="nav-list" onclick="switchTab('list')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="nav-icon"&gt;<span class="s1">📖</span>&lt;/span&gt;NHẬT KÝ</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="nav-btn" id="nav-analytics" onclick="switchTab('analytics')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="nav-icon"&gt;<span class="s1">📊</span>&lt;/span&gt;PHÂN TÍCH</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">// =========================================================================</p>
+<p class="p1">// 1. CẤU HÌNH API APPS SCRIPT (Giữ nguyên không cần sửa backend)</p>
+<p class="p1">// =========================================================================</p>
+<p class="p1">const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_GXSgdfu4bzXJNcB0fsttC7Fl77kLTMdaAdchCAjBPOOlv1jV_izFASeN0skir5Ay/exec";<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================================</p>
+<p class="p1">// 2. CẤU HÌNH BẢO MẬT ĐĂNG NHẬP</p>
+<p class="p1">// =========================================================================</p>
+<p class="p1">const ADMIN_EMAIL = "admin@tomanhuong.com";<span class="Apple-converted-space"> </span></p>
+<p class="p1">const AUTH_KEY = "y_thuc_auth_token";</p>
+<p class="p2"><br></p>
+<p class="p1">function decodeJwtResponse(token) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let base64Url = token.split('.')[1];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}).join(''));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return JSON.parse(jsonPayload);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.handleCredentialResponse = function(response) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const payload = decodeJwtResponse(response.credential);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const errBox = document.getElementById('login-error');</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (payload.email === ADMIN_EMAIL) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>localStorage.setItem(AUTH_KEY, "true");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('login-screen').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('main-app-content').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>errBox.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadData();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>errBox.innerHTML = `Tài khoản &lt;b&gt;${payload.email}&lt;/b&gt; không có quyền truy cập ứng dụng này!`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>errBox.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.logoutApp = function() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.removeItem(AUTH_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>location.reload();<span class="Apple-converted-space"> </span></p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.onload = function() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(localStorage.getItem(AUTH_KEY) === "true") {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('login-screen').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('main-app-content').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadData();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">// =========================================================================</p>
+<p class="p1">// 3. LOGIC ỨNG DỤNG BẢN ĐỒ Ý THỨC</p>
+<p class="p1">// =========================================================================</p>
+<p class="p1">const STORAGE_KEY = 'nhatky_hawkins_v5_full';</p>
+<p class="p1">const MS_PER_DAY = 86400000;</p>
+<p class="p1">const MOOD_DATA = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ hz: 0, <span class="Apple-converted-space">  </span>color: '#8b949e', icon: '<span class="s1">❓</span>', label: 'Chưa xác định', desc: '' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ hz: 75,<span class="Apple-converted-space">  </span>color: '#8a8a8a', icon: '<span class="s1">🥀</span>', label: '&lt; 100 (Bế tắc)', desc: '&lt;strong&gt;Tuyệt vọng, Buồn bã, Tội lỗi, Tự ti&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:12.5px; font-weight:normal; opacity:0.85; display:block; margin-top:4px; font-family:\'Crimson Text\',serif; letter-spacing:0;"&gt;Cạn kiệt năng lượng, thu mình lại, cảm thấy bất lực và coi mình là nạn nhân.&lt;/span&gt;' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ hz: 150, color: '#f85149', icon: '<span class="s1">🌑</span>', label: '100-199 (Phản kháng)', desc: '&lt;strong&gt;Tức giận, Sợ hãi, Khao khát, Kiêu hãnh&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:12.5px; font-weight:normal; opacity:0.85; display:block; margin-top:4px; font-family:\'Crimson Text\',serif; letter-spacing:0;"&gt;Năng lượng bất an hướng ra ngoài để chống trả, phán xét và đổ lỗi cho hoàn cảnh.&lt;/span&gt;' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ hz: 250, color: '#FDB913', icon: '<span class="s1">🌅</span>', label: '200-350 (Chuyển hóa)', desc: '&lt;strong&gt;Can đảm, Chấp nhận, Tự nguyện, Thấu hiểu&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:12.5px; font-weight:normal; opacity:0.85; display:block; margin-top:4px; font-family:\'Crimson Text\',serif; letter-spacing:0;"&gt;Bắt đầu dám đối diện sự thật, ngừng đổ lỗi, chủ động nhận trách nhiệm về mình.&lt;/span&gt;' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ hz: 500, color: '#00A79D', icon: '<span class="s1">💖</span>', label: '500 (Tình yêu)', desc: '&lt;strong&gt;Biết ơn, Tình yêu vô điều kiện, Niềm vui&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:12.5px; font-weight:normal; opacity:0.85; display:block; margin-top:4px; font-family:\'Crimson Text\',serif; letter-spacing:0;"&gt;Trạng thái kết nối sâu sắc, tha thứ, trân trọng và nhìn thấy vẻ đẹp của mọi thứ.&lt;/span&gt;' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ hz: 600, color: '#58a6ff', icon: '<span class="s1">🌌</span>', label: '600+ (Bình an)', desc: '&lt;strong&gt;Bình an, Sáng suốt, Thông thái, Giác ngộ&lt;/strong&gt;&lt;br&gt;&lt;span style="font-size:12.5px; font-weight:normal; opacity:0.85; display:block; margin-top:4px; font-family:\'Crimson Text\',serif; letter-spacing:0;"&gt;Tĩnh lặng tuyệt đối, vượt lên trên mọi đúng/sai nhị nguyên, hợp nhất với hiện tại.&lt;/span&gt;' }</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">let entries = [];</p>
+<p class="p1">let currentFilteredEntries = [];</p>
+<p class="p1">let currentIntensity = 0;<span class="Apple-converted-space"> </span></p>
+<p class="p1">let currentDetailId = null;</p>
+<p class="p1">let currentTab = 'list';</p>
+<p class="p2"><br></p>
+<p class="p1">let chartIntensity = null, chartHourly = null, chartWeekday = null;</p>
+<p class="p2"><br></p>
+<p class="p1">function normalizeDateTime(entry) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!entry.date) entry.date = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!entry.time) entry.time = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (typeof entry.date === 'string' &amp;&amp; entry.date.includes('T')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let d = new Date(entry.date);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!isNaN(d.getTime())) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let year = d.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let month = String(d.getMonth() + 1).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let day = String(d.getDate()).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entry.date = `${year}-${month}-${day}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (typeof entry.time === 'string' &amp;&amp; entry.time.includes('T')) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let t = new Date(entry.time);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!isNaN(t.getTime())) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let hours = String(t.getHours()).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let minutes = String(t.getMinutes()).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entry.time = `${hours}:${minutes}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else if (typeof entry.time === 'string') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let parts = entry.time.split(':');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (parts.length &gt;= 2) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entry.time = `${parts[0]}:${parts[1]}`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.syncBecauseAnd = function() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const person = document.getElementById('f-person').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const event = document.getElementById('f-event').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const combined = [person, event].filter(Boolean).join(' - ');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('f-because').value = combined;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('f-and').value = combined;</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function debounce(func, wait) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let timeout;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return function(...args) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const context = this;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>clearTimeout(timeout);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>timeout = setTimeout(() =&gt; func.apply(context, args), wait);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">async function loadData() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const syncStatus = document.getElementById('sync-status');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>loadOffline();<span class="Apple-converted-space"> </span></p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (SCRIPT_URL.startsWith('https://script.google.com')) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>syncStatus.textContent = "<span class="s1">☁️</span> Đang đồng bộ nền...";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>syncStatus.style.color = "#FFD400";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const res = await fetch(SCRIPT_URL);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const json = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (json.status === 'success') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>entries = json.data;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>entries.forEach(normalizeDateTime);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveOffline();<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>syncStatus.textContent = "<span class="s1">☁️</span> Đã đồng bộ Database";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>syncStatus.style.color = "#00A79D";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(currentTab === 'list') window.renderList();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else window.renderAnalytics();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>console.error("Cloud fetch error:", e);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.textContent = "<span class="s1">❌</span> Lỗi mạng (Đang dùng Offline)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.style.color = "#FDB913";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.textContent = "<span class="s1">⚠️</span> Dùng bản lưu trên máy (Offline)";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.style.color = "#FDB913";</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function loadOffline() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try { entries = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { entries = []; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>entries.forEach(normalizeDateTime);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentFilteredEntries = entries;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.renderList();</p>
+<p class="p1">}</p>
+<p class="p1">function saveOffline() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentFilteredEntries = entries;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.showModal = function(msg, onConfirm = null) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('modal-msg').textContent = msg;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modal = document.getElementById('custom-modal');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btnOk = document.getElementById('modal-ok');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btnCancel = document.getElementById('modal-cancel');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>modal.style.display = 'flex';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btnOk.onclick = () =&gt; { modal.style.display = 'none'; if (onConfirm) onConfirm(); };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (onConfirm) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btnCancel.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btnCancel.onclick = () =&gt; { modal.style.display = 'none'; };</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btnCancel.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.switchTab = function(tab) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentTab = tab;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.nav-btn').forEach(b =&gt; b.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('nav-' + tab).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.view').forEach(v =&gt; v.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (tab === 'list') {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('view-list').classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btn-new').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btn-back').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.renderList();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('view-analytics').classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btn-new').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('btn-back').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.renderAnalytics();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.scrollTo(0, 0);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.showView = function(name) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.view').forEach(v =&gt; v.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('view-' + name).classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('btn-back').style.display = (name === 'list' || name === 'analytics') ? 'none' : 'block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('btn-new').style.display = name === 'list' ? 'block' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.scrollTo(0, 0);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.goBack = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (currentTab === 'list') window.switchTab('list');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else window.switchTab('analytics');</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">function getAverageHz(entryArray) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!entryArray || entryArray.length === 0) return 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let count = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sum = entryArray.reduce((acc, curr) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(curr.intensity &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>count++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return acc + (MOOD_DATA[curr.intensity]?.hz || 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return acc;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, 0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return count &gt; 0 ? Math.round(sum / count) : 0;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function getHzColor(hz) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(hz &lt; 100) return MOOD_DATA[1].color;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(hz &lt; 200) return MOOD_DATA[2].color;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(hz &lt; 500) return MOOD_DATA[3].color;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(hz &lt; 600) return MOOD_DATA[4].color;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return MOOD_DATA[5].color;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function calculateStreak(entryArray) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!entryArray || entryArray.length === 0) return 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const uniqueDates = [...new Set(entryArray.map(e =&gt; e.date).filter(d =&gt; d))].sort().reverse();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (uniqueDates.length === 0) return 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const todayObj = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>todayObj.setHours(0, 0, 0, 0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lastEntryParts = uniqueDates[0].split('-');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lastEntryObj = new Date(lastEntryParts[0], lastEntryParts[1]-1, lastEntryParts[2]);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const daysFromToday = Math.round((todayObj - lastEntryObj) / MS_PER_DAY);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (daysFromToday &gt; 8) return 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let streak = 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let i = 1; i &lt; uniqueDates.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currParts = uniqueDates[i-1].split('-');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let prevParts = uniqueDates[i].split('-');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currDate = new Date(currParts[0], currParts[1]-1, currParts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let prevDate = new Date(prevParts[0], prevParts[1]-1, prevParts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let gap = Math.round((currDate - prevDate) / MS_PER_DAY);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (gap &lt;= 8) { streak++; } else { break; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return streak;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">window.renderList = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const getTimestamp = e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d = e.date || '1970-01-01';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const t = e.time || '00:00';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return new Date(`${d}T${t}:00`).getTime();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>entries.sort((a, b) =&gt; getTimestamp(b) - getTimestamp(a));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const filterStr = (document.getElementById('search-input')?.value || '').toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const startDate = document.getElementById('search-date-start')?.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const endDate = document.getElementById('search-date-end')?.value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const filtered = entries.filter(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let matchText = !filterStr || (e.domain &amp;&amp; e.domain.toLowerCase().includes(filterStr)) || (e.person &amp;&amp; e.person.toLowerCase().includes(filterStr)) || (e.event &amp;&amp; e.event.toLowerCase().includes(filterStr));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let matchDate = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const entryDateStr = e.date;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (startDate) matchDate = matchDate &amp;&amp; entryDateStr &gt;= startDate;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (endDate) matchDate = matchDate &amp;&amp; entryDateStr &lt;= endDate;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return matchText &amp;&amp; matchDate;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const statsEl = document.getElementById('stats');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (entries.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>statsEl.style.display = 'grid';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const oneWeekAgo = new Date(now.getTime() - 7 * MS_PER_DAY);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const weekEntries = filtered.filter(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dStr = e.date;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!dStr) return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let parts = dStr.split('-');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let entryDate = new Date(parts[0], parts[1]-1, parts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return entryDate &gt;= oneWeekAgo;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const currentMonth = now.getMonth();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const currentYear = now.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const monthEntries = filtered.filter(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dStr = e.date;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!dStr) return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let parts = dStr.split('-');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let entryDate = new Date(parts[0], parts[1]-1, parts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return entryDate.getMonth() === currentMonth &amp;&amp; entryDate.getFullYear() === currentYear;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const wHz = getAverageHz(weekEntries);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mHz = getAverageHz(monthEntries);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const streak = calculateStreak(filtered);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stat-total').textContent = filtered.length;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stat-streak').textContent = streak + ' ngày';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stat-streak').style.color = streak &gt;= 3 ? '#00A79D' : '#FDB913';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stat-week-score').textContent = wHz &gt; 0 ? `${wHz} Hz` : '-';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stat-week-score').style.color = wHz &gt; 0 ? getHzColor(wHz) : 'rgba(255,255,255,0.7)';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stat-month-score').textContent = mHz &gt; 0 ? `${mHz} Hz` : '-';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('stat-month-score').style.color = mHz &gt; 0 ? getHzColor(mHz) : 'rgba(255,255,255,0.7)';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('search-wrap').style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>statsEl.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('search-wrap').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const listEl = document.getElementById('entry-list');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const emptyEl = document.getElementById('empty');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (filtered.length === 0) {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>listEl.innerHTML = '';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>emptyEl.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (entries.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>emptyEl.innerHTML = '&lt;div class="ei"&gt;<span class="s1">🔍</span>&lt;/div&gt;&lt;p&gt;Không tìm thấy khoảng lặng nào phù hợp với điều kiện tìm kiếm/lọc.&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>emptyEl.innerHTML = '&lt;div class="ei"&gt;<span class="s1">🧘</span>&lt;/div&gt;&lt;p&gt;Chưa có khoảng lặng nào được ghi nhận.&lt;br/&gt;Bấm &lt;strong style="color:#00A79D"&gt;+ Nhận biết&lt;/strong&gt; để bắt đầu quan sát.&lt;/p&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>emptyEl.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>listEl.innerHTML = filtered.map((e, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mood = MOOD_DATA[e.intensity] || MOOD_DATA[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dStr = e.date;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let ds = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(dStr) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let parts = dStr.split('-');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let d = new Date(parts[0], parts[1]-1, parts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ds = d.toLocaleDateString('vi-VN', { weekday: 'short', day: 'numeric', month: 'numeric' });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tStr = e.time || '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let contextStr = e.domain || "Chung";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(e.person) contextStr += ` • ${e.person}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const animStyle = i &lt; 10 ? `animation-delay:${i * 0.04}s` : 'animation:none; opacity:1; transform:none;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return `&lt;div class="entry-card fade-in" style="${animStyle}" onclick="showDetail('${e.id}')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex;align-items:flex-start;gap:15px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size:32px; line-height:1; margin-top:2px;"&gt;${mood.icon}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="flex:1;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="entry-meta"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="intensity-badge" style="background:${mood.color}22;color:${mood.color}"&gt;${mood.label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="entry-time"&gt;${ds} · ${tStr}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="entry-context"&gt;${contextStr}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${e.and_thought ? `&lt;div class="entry-preview"&gt;VÀ ${e.and_thought}&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${(e.mindset || e.skillset || e.toolset) ? `&lt;div style="margin-top:8px; font-size:12px; color:#FDB913; font-style:italic;"&gt;<span class="s1">💡</span> Đã đúc kết bài học&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).join('');</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.showForm = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentIntensity = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const year = now.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const month = String(now.getMonth() + 1).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const day = String(now.getDate()).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dateString = `${year}-${month}-${day}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const hours = String(now.getHours()).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const minutes = String(now.getMinutes()).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const timeString = `${hours}:${minutes}`;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f-date').value = dateString;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('f-time').value = timeString;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>['f-location', 'f-domain', 'f-person', 'f-event', 'f-story', 'f-reaction', 'f-because', 'f-and', 'f-impact', 'f-new-poss', 'f-action', 'f-mindset', 'f-skillset', 'f-toolset', 'f-doclink'].forEach(id =&gt; document.getElementById(id).value = '');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('input[type="checkbox"]').forEach(cb =&gt; cb.checked = false);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.updateIntensityUI();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.showView('form');</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.setIntensity = function(n) { currentIntensity = n; window.updateIntensityUI(); };</p>
+<p class="p2"><br></p>
+<p class="p1">window.updateIntensityUI = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.fire-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const n = parseInt(btn.dataset.n);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mood = MOOD_DATA[n];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (n === currentIntensity) {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.style.borderColor = mood.color;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.style.background = mood.color + '33';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.style.opacity = '1';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.style.borderColor = 'rgba(255,255,255,0.05)';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.style.background = 'rgba(0,0,0,0.3)';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.style.opacity = '0.5';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lbl = document.getElementById('intensity-label');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const moodLabels = document.querySelectorAll('.lbl-energy-state');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(currentIntensity &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const mood = MOOD_DATA[currentIntensity];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lbl.innerHTML = `&lt;span style="color:${mood.color}"&gt;${mood.desc}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>moodLabels.forEach(el =&gt; el.textContent = `[${mood.label.replace(/[0-9+()&lt;&gt;]/g, '').trim().toUpperCase()}]`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lbl.innerHTML = `&lt;span style="color:rgba(255,255,255,0.6)"&gt;Hãy chọn mức năng lượng hiện tại của bạn&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>moodLabels.forEach(el =&gt; el.textContent = `...`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.saveEntry = async function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const payoffs = Array.from(document.querySelectorAll('input[name="payoff"]:checked')).map(cb =&gt; cb.value).join(', ');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const costs = Array.from(document.querySelectorAll('input[name="cost"]:checked')).map(cb =&gt; cb.value).join(', ');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const entry = {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>id: Date.now().toString(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>date: document.getElementById('f-date').value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>time: document.getElementById('f-time').value,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>person: document.getElementById('f-person').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>location: document.getElementById('f-location').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>domain: document.getElementById('f-domain').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>event: document.getElementById('f-event').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>story: document.getElementById('f-story').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reaction: document.getElementById('f-reaction').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>because: document.getElementById('f-because').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>and_thought: document.getElementById('f-and').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>payoff: payoffs,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>impact: document.getElementById('f-impact').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cost: costs,</p>
+<p class="p1"><span class="Apple-converted-space">    </span>new_poss: document.getElementById('f-new-poss').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>action: document.getElementById('f-action').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>mindset: document.getElementById('f-mindset').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>skillset: document.getElementById('f-skillset').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>toolset: document.getElementById('f-toolset').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>doclink: document.getElementById('f-doclink').value.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">    </span>intensity: currentIntensity,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const btn = document.getElementById('btn-submit');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.textContent = '<span class="s1">⏳</span> Đang lưu...';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.disabled = true;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>entries.unshift(entry);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>saveOffline();</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.switchTab('list');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btn.textContent = '<span class="s1">💾</span> LƯU NHẬN THỨC';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, 500);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (SCRIPT_URL.startsWith('https://script.google.com')) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const syncStatus = document.getElementById('sync-status');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>syncStatus.textContent = "<span class="s1">☁️</span> Đang đồng bộ lên Sheet...";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>syncStatus.style.color = "#FFD400";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>await fetch(SCRIPT_URL, {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>headers: { 'Content-Type': 'text/plain;charset=utf-8' },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body: JSON.stringify({ action: 'add', entry: entry })</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.textContent = "<span class="s1">☁️</span> Đã đồng bộ Database";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.style.color = "#00A79D";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>console.error(e);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.textContent = "<span class="s1">❌</span> Lỗi mạng: Chưa lưu lên Sheet";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.style.color = "#FDB913";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.showDetail = function(id) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const e = entries.find(x =&gt; x.id === id); if (!e) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentDetailId = id;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const mood = MOOD_DATA[e.intensity] || MOOD_DATA[0];</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dStr = e.date;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let ds = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(dStr) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let parts = dStr.split('-');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let d = new Date(parts[0], parts[1]-1, parts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ds = d.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const tStr = e.time || '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const moodName = mood.label.replace(/[0-9+()&lt;&gt;]/g, '').trim().toUpperCase();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let detailHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex;align-items:center;gap:18px;margin-bottom:20px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:18px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span style="font-size:48px; line-height:1; filter:drop-shadow(0 0 10px ${mood.color}44);"&gt;${mood.icon}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-weight:bold; color:${mood.color}; font-size:18px; font-family:'Space Mono',monospace;"&gt;TẦN SỐ: ${mood.label}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="font-size:13px;color:rgba(255,255,255,0.6); margin-top:4px;"&gt;${ds} · ${tStr}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="two-col" style="margin-bottom:18px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${e.person ? `&lt;div&gt;&lt;div class="detail-field-label"&gt;<span class="s1">👤</span> Với ai&lt;/div&gt;&lt;div class="detail-value"&gt;${e.person}&lt;/div&gt;&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${e.location ? `&lt;div&gt;&lt;div class="detail-field-label"&gt;<span class="s1">📍</span> Ở đâu&lt;/div&gt;&lt;div class="detail-value"&gt;${e.location}&lt;/div&gt;&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>${e.domain ? `&lt;div class="detail-section"&gt;&lt;div class="detail-field-label"&gt;<span class="s1">🎯</span> Lĩnh vực&lt;/div&gt;&lt;div class="detail-value"&gt;${e.domain}&lt;/div&gt;&lt;/div&gt;` : ''}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="detail-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="detail-field-label" style="color:#00A79D;"&gt;<span class="s1">👁️</span> Quan sát&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${e.event ? `&lt;div style="margin-bottom:8px;"&gt;&lt;strong style="color:#c9d1d9;font-size:13px;"&gt;Sự kiện:&lt;/strong&gt;&lt;br&gt;&lt;span class="detail-text"&gt;${e.event}&lt;/span&gt;&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${e.story ? `&lt;div style="margin-bottom:8px;"&gt;&lt;strong style="color:#c9d1d9;font-size:13px;"&gt;Câu chuyện trong đầu:&lt;/strong&gt;&lt;br&gt;&lt;span class="detail-text"&gt;${e.story}&lt;/span&gt;&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>${e.reaction ? `&lt;div&gt;&lt;strong style="color:#c9d1d9;font-size:13px;"&gt;Phản ứng (Thân-Khẩu-Ý):&lt;/strong&gt;&lt;br&gt;&lt;span class="detail-text"&gt;${e.reaction}&lt;/span&gt;&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(e.because || e.and_thought || e.payoff || e.impact || e.cost || e.new_poss || e.action) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>detailHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="detail-section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="detail-field-label" style="color:#FFD400;"&gt;<span class="s1">✨</span> Kiến tạo không gian&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="detail-and-box"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.because) detailHTML += `&lt;div class="detail-and-text" style="color:rgba(255,255,255,0.7);"&gt;&lt;strong&gt;Tôi đã giả vờ là:&lt;/strong&gt; NĂNG LƯỢNG [${moodName}] VÌ ${e.because}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.and_thought) detailHTML += `&lt;div class="detail-and-text" style="color:#FFD400;"&gt;&lt;strong&gt;Nhưng thực tế là:&lt;/strong&gt; NĂNG LƯỢNG [${moodName}] VÀ ${e.and_thought}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.payoff) detailHTML += `&lt;div class="detail-and-text" style="color:#FDB913; margin-top:8px; font-size:14px;"&gt;&lt;em&gt;Lợi ích bám chấp:&lt;/em&gt; ${e.payoff}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.impact || e.cost) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>detailHTML += `&lt;div class="detail-and-text" style="color:#e6edf3; margin-top:12px;"&gt;&lt;strong&gt;Ảnh hưởng:&lt;/strong&gt; ${e.impact}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(e.cost) detailHTML += `&lt;div class="detail-and-text" style="color:#FDB913; font-size:14px;"&gt;&lt;em&gt;Tổn thất:&lt;/em&gt; ${e.cost}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.new_poss) detailHTML += `&lt;div class="detail-and-text" style="color:#00A79D; margin-top:12px;"&gt;&lt;strong&gt;Khả năng mới muốn kiến tạo:&lt;/strong&gt; ${e.new_poss}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.action) detailHTML += `&lt;div class="detail-and-text" style="color:#FDB913;"&gt;&lt;strong&gt;Hành động có thể:&lt;/strong&gt; ${e.action}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>detailHTML += `&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (e.mindset || e.skillset || e.toolset || e.doclink) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>detailHTML += `&lt;div class="detail-section"&gt;&lt;div class="detail-field-label" style="color:#FDB913;"&gt;<span class="s1">💡</span> Bài học rút ra&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.mindset) detailHTML += `&lt;div class="lesson-box"&gt;&lt;div class="l-title"&gt;<span class="s1">🧠</span> MINDSET&lt;/div&gt;&lt;div class="l-content"&gt;${e.mindset}&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.skillset) detailHTML += `&lt;div class="lesson-box"&gt;&lt;div class="l-title"&gt;<span class="s1">🛠️</span> SKILLSET&lt;/div&gt;&lt;div class="l-content"&gt;${e.skillset}&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.toolset) detailHTML += `&lt;div class="lesson-box" style="margin-bottom:0;"&gt;&lt;div class="l-title"&gt;<span class="s1">🧰</span> TOOLSET&lt;/div&gt;&lt;div class="l-content"&gt;${e.toolset}&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.doclink) detailHTML += `&lt;div class="lesson-box" style="margin-bottom:0; margin-top:10px;"&gt;&lt;div class="l-title"&gt;<span class="s1">🔗</span> TÀI LIỆU&lt;/div&gt;&lt;div class="l-content"&gt;&lt;a href="${e.doclink}" target="_blank" style="color:#58a6ff; text-decoration:none; word-break: break-all;"&gt;${e.doclink}&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>detailHTML += `&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('detail-content').innerHTML = detailHTML;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.showView('detail');</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.deleteEntry = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.showModal('Bạn có chắc chắn muốn xóa ghi chép này?', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>entries = entries.filter(e =&gt; e.id !== currentDetailId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveOffline();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.switchTab('list');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (SCRIPT_URL.startsWith('https://script.google.com')) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const syncStatus = document.getElementById('sync-status');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.textContent = "<span class="s1">☁️</span> Đang xóa trên Sheet...";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>syncStatus.style.color = "#FFD400";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await fetch(SCRIPT_URL, {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>headers: { 'Content-Type': 'text/plain;charset=utf-8' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>body: JSON.stringify({ action: 'delete', id: currentDetailId })</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>syncStatus.textContent = "<span class="s1">☁️</span> Đã đồng bộ Database";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>syncStatus.style.color = "#00A79D";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.error(e);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>syncStatus.textContent = "<span class="s1">❌</span> Lỗi: Xóa Cloud thất bại";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>syncStatus.style.color = "#FDB913";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.renderAnalytics = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ac = document.getElementById('analytics-content');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const emptyView = document.getElementById('analytics-empty');</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (entries.length &lt; 1) {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>ac.style.display = 'none';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>emptyView.style.display = 'block';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>emptyView.textContent = "Cần ít nhất 1 ghi chép để vẽ bản đồ năng lượng.";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>ac.style.display = 'block';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>emptyView.style.display = 'none';</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>window.populateFilters();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; { window.applyFilters(); }, 50);<span class="Apple-converted-space"> </span></p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.handleTimeFilterChange = function() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const val = document.getElementById('filter-time').value;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const customDiv = document.getElementById('custom-date-range');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (val === 'custom') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>customDiv.style.display = 'flex';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>customDiv.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.applyFilters();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.populateFilters = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const domSelect = document.getElementById('filter-domain');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const perSelect = document.getElementById('filter-person');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const currentDom = domSelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const currentPer = perSelect.value;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>domSelect.innerHTML = '&lt;option value="all"&gt;Tất cả lĩnh vực&lt;/option&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>perSelect.innerHTML = '&lt;option value="all"&gt;Tất cả người liên quan&lt;/option&gt;';</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const domains = [...new Set(entries.map(e =&gt; e.domain).filter(a =&gt; a))].sort();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const persons = [...new Set(entries.map(e =&gt; e.person).filter(p =&gt; p))].sort();</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>domains.forEach(a =&gt; { domSelect.innerHTML += `&lt;option value="${a}"&gt;${a}&lt;/option&gt;`; });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>persons.forEach(p =&gt; { perSelect.innerHTML += `&lt;option value="${p}"&gt;${p}&lt;/option&gt;`; });</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(domains.includes(currentDom)) domSelect.value = currentDom;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(persons.includes(currentPer)) perSelect.value = currentPer;</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.applyFilters = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const fTime = document.getElementById('filter-time').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const fHz = document.getElementById('filter-hawkins').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const fDom = document.getElementById('filter-domain').value;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const fPer = document.getElementById('filter-person').value;</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>currentFilteredEntries = entries.filter(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let matchTime = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const entryDateStr = e.date;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (fTime === 'custom') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const sd = document.getElementById('filter-start').value;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const ed = document.getElementById('filter-end').value;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(sd) matchTime = matchTime &amp;&amp; entryDateStr &gt;= sd;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(ed) matchTime = matchTime &amp;&amp; entryDateStr &lt;= ed;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else if (fTime !== 'all') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const cutoffDate = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cutoffDate.setDate(cutoffDate.getDate() - parseInt(fTime));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const year = cutoffDate.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const month = String(cutoffDate.getMonth() + 1).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const day = String(cutoffDate.getDate()).padStart(2, '0');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const cutoffStr = `${year}-${month}-${day}`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>matchTime = entryDateStr &gt;= cutoffStr;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const matchHz = fHz === 'all' || e.intensity.toString() === fHz;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const matchDom = fDom === 'all' || e.domain === fDom;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const matchPer = fPer === 'all' || e.person === fPer;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return matchTime &amp;&amp; matchHz &amp;&amp; matchDom &amp;&amp; matchPer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const chartContainer = document.getElementById('analytics-charts');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const emptyView = document.getElementById('analytics-empty');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(currentFilteredEntries.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chartContainer.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>emptyView.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>chartContainer.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>emptyView.style.display = 'none';</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.renderChartHourly(currentFilteredEntries);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.renderChartWeekday(currentFilteredEntries);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.renderChartIntensity(currentFilteredEntries);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.renderRanking('domain', 'ranking-domain', currentFilteredEntries);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>window.renderRanking('person', 'ranking-person', currentFilteredEntries);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.renderChartHourly = function(filteredData) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hourlySums = Array(24).fill(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hourlyCounts = Array(24).fill(0);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>filteredData.forEach(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.intensity &gt; 0 &amp;&amp; e.time) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const timeParts = e.time.split(':');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (timeParts.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const hour = parseInt(timeParts[0], 10);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!isNaN(hour) &amp;&amp; hour &gt;= 0 &amp;&amp; hour &lt; 24) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>hourlySums[hour] += MOOD_DATA[e.intensity].hz;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>hourlyCounts[hour]++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hourlyAvg = hourlySums.map((sum, i) =&gt; hourlyCounts[i] ? Math.round(sum/hourlyCounts[i]) : null);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hourlyLabels = Array.from({length: 24}, (_, i) =&gt; `${i}h`);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ctx = document.getElementById('chart-hourly').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (chartHourly) chartHourly.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chartHourly = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: hourlyLabels,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Tần số trung bình (Hz)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: hourlyAvg,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>backgroundColor: function(context) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const val = context.dataset.data[context.dataIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return val ? getHzColor(val) : 'rgba(255,255,255,0.1)';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borderRadius: 4</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scales: { x: { ticks: { color: 'rgba(255,255,255,0.6)', font: { size: 9 }, maxRotation: 0 }, grid: { display: false } }, y: { min: 0, max: 700, ticks: { color: 'rgba(255,255,255,0.6)', stepSize: 200 }, grid: { color: 'rgba(255,255,255,0.05)' } } },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: { duration: 0 }<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.renderChartWeekday = function(filteredData) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const wdSums = Array(7).fill(0);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const wdCounts = Array(7).fill(0);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>filteredData.forEach(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.intensity &gt; 0 &amp;&amp; e.date) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let parts = e.date.split('-');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let d = new Date(parts[0], parts[1]-1, parts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const wd = d.getDay();<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>wdSums[wd] += MOOD_DATA[e.intensity].hz;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>wdCounts[wd]++;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const wdAvg = wdSums.map((sum, i) =&gt; wdCounts[i] ? Math.round(sum/wdCounts[i]) : null);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const reorderedAvg = [...wdAvg.slice(1), wdAvg[0]];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const reorderedLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ctx = document.getElementById('chart-weekday').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (chartWeekday) chartWeekday.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chartWeekday = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: reorderedLabels,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Tần số trung bình (Hz)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: reorderedAvg,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>backgroundColor: function(context) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const val = context.dataset.data[context.dataIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return val ? getHzColor(val) : 'rgba(255,255,255,0.1)';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borderRadius: 6</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scales: { x: { ticks: { color: 'rgba(255,255,255,0.6)', font: { size: 11 } }, grid: { display: false } }, y: { min: 0, max: 700, ticks: { color: 'rgba(255,255,255,0.6)', stepSize: 200 }, grid: { color: 'rgba(255,255,255,0.05)' } } },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: { duration: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.renderChartIntensity = function(filteredData) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const counts = [0, 0, 0, 0, 0];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>filteredData.forEach(e =&gt; { if (e.intensity &gt;= 1 &amp;&amp; e.intensity &lt;= 5) counts[e.intensity - 1]++; });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx = document.getElementById('chart-intensity').getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (chartIntensity) chartIntensity.destroy();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>chartIntensity = new Chart(ctx, {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>type: 'doughnut',</p>
+<p class="p1"><span class="Apple-converted-space">    </span>data: {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>labels: MOOD_DATA.slice(1).map(m =&gt; m.label.replace(/[0-9+&lt;&gt;]/g, '').trim()),<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>datasets: [{<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>data: counts,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>backgroundColor: MOOD_DATA.slice(1).map(m =&gt; m.color),<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>borderColor: '#2B296D',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>borderWidth: 2<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}]<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>options: {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>responsive: true, maintainAspectRatio: false,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>plugins: { legend: { position: 'right', labels: { color: '#fff', font: { size: 12, family: "'Space Mono', monospace" }, padding: 12 } } },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>animation: { duration: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.renderRanking = function(field, elId, filteredData) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const counts = {};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>filteredData.forEach(e =&gt; {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const k = e[field];<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(k &amp;&amp; k.trim() !== '') counts[k] = (counts[k] || 0) + 1;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sorted = Object.entries(counts).sort((a, b) =&gt; b[1] - a[1]).slice(0, 5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const max = sorted[0]?.[1] || 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el = document.getElementById(elId);</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (sorted.length === 0) { el.innerHTML = '&lt;div style="color:rgba(255,255,255,0.5);font-style:italic;font-size:14px;text-align:center;padding:12px;"&gt;Chưa có dữ liệu&lt;/div&gt;'; return; }</p>
+<p class="p2"><span class="Apple-converted-space">  </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.innerHTML = sorted.map(([name, count], i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="rank-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank-num"&gt;${i + 1}.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank-name"&gt;${name}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="rank-bar-wrap"&gt;&lt;div class="rank-bar" style="width:${Math.round(count / max * 100)}%;background:#FDB913"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="rank-count"&gt;${count} lần&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;`).join('');</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.exportWord = function() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (currentFilteredEntries.length === 0) { window.showModal('Không có dữ liệu phù hợp với bộ lọc hiện tại để xuất!'); return; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dateStr = new Date().toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric' });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rows = currentFilteredEntries.map(e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mood = MOOD_DATA[e.intensity] || MOOD_DATA[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let ds = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (e.date) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let parts = e.date.split('-');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let d = new Date(parts[0], parts[1]-1, parts[2]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ds = d.toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const moodName = mood.label.replace(/[0-9+()&lt;&gt;]/g, '').trim().toUpperCase();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let tbHtml = `&lt;div style="margin-bottom:30px;padding:20px;border-left:8px solid ${mood.color};background:#f9f9f9;page-break-inside:avoid; font-family: 'Segoe UI', Arial, sans-serif; border-radius: 4px; border-top: 1px solid #eee; border-right: 1px solid #eee; border-bottom: 1px solid #eee;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:14px;color:#666;margin-bottom:15px; border-bottom:2px solid #eaeaea; padding-bottom:10px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;${ds}<span class="Apple-converted-space">  </span>|<span class="Apple-converted-space">  </span>${e.time}&lt;/strong&gt;<span class="Apple-converted-space">   </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span style="color:${mood.color}; font-weight:bold; font-size: 16px;"&gt;TẦN SỐ: ${moodName}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;"&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(e.domain) tbHtml += `&lt;tr&gt;&lt;td style="width:160px;color:#555;vertical-align:top;padding:5px 0;"&gt;&lt;strong&gt;Lĩnh vực:&lt;/strong&gt;&lt;/td&gt;&lt;td style="padding:5px 0;font-weight:bold;color:#2B296D;"&gt;${e.domain}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(e.person) tbHtml += `&lt;tr&gt;&lt;td style="color:#555;vertical-align:top;padding:5px 0;"&gt;&lt;strong&gt;Với ai:&lt;/strong&gt;&lt;/td&gt;&lt;td style="padding:5px 0;color:#444;"&gt;${e.person}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(e.location) tbHtml += `&lt;tr&gt;&lt;td style="color:#555;vertical-align:top;padding:5px 0;"&gt;&lt;strong&gt;Ở đâu:&lt;/strong&gt;&lt;/td&gt;&lt;td style="padding:5px 0;color:#444;"&gt;${e.location}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(e.event || e.story || e.reaction) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tbHtml += `&lt;tr&gt;&lt;td colspan="2" style="padding:15px 0 5px 0; border-top:1px dashed #ddd; margin-top:10px;"&gt;&lt;strong&gt;<span class="s1">👁️</span> Quan sát:&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(e.event) tbHtml += `&lt;tr&gt;&lt;td style="color:#555;vertical-align:top;padding:2px 0 2px 10px;"&gt;&lt;em&gt;Sự kiện:&lt;/em&gt;&lt;/td&gt;&lt;td style="padding:2px 0;"&gt;${e.event}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(e.story) tbHtml += `&lt;tr&gt;&lt;td style="color:#555;vertical-align:top;padding:2px 0 2px 10px;"&gt;&lt;em&gt;Câu chuyện:&lt;/em&gt;&lt;/td&gt;&lt;td style="padding:2px 0;"&gt;${e.story}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(e.reaction) tbHtml += `&lt;tr&gt;&lt;td style="color:#555;vertical-align:top;padding:2px 0 2px 10px;"&gt;&lt;em&gt;Phản ứng:&lt;/em&gt;&lt;/td&gt;&lt;td style="padding:2px 0;"&gt;${e.reaction}&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(e.because || e.and_thought || e.payoff || e.impact || e.cost || e.new_poss || e.action) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tbHtml += `&lt;tr&gt;&lt;td colspan="2" style="padding:20px 0 5px 0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="background:#eaf8f7; border-left:4px solid #00A79D; padding:15px; border-radius: 0 4px 4px 0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span style="font-size: 14px; color: #00A79D; font-weight: bold; text-transform: uppercase; margin-bottom:8px; display:block;"&gt;<span class="s1">✨</span> Kiến tạo không gian:&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.because) tbHtml += `&lt;div style="margin-bottom:6px;"&gt;&lt;strong&gt;Tôi đã giả vờ là:&lt;/strong&gt; NĂNG LƯỢNG [${moodName}] VÌ ${e.because}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.and_thought) tbHtml += `&lt;div style="margin-bottom:6px;"&gt;&lt;strong&gt;Nhưng thực tế là:&lt;/strong&gt; NĂNG LƯỢNG [${moodName}] VÀ ${e.and_thought}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.payoff) tbHtml += `&lt;div style="margin-bottom:6px; color:#d99900;"&gt;&lt;em&gt;Lợi ích bám chấp:&lt;/em&gt; ${e.payoff}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.impact || e.cost) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>detailHTML += `&lt;div style="margin-bottom:6px;"&gt;&lt;strong&gt;Ảnh hưởng:&lt;/strong&gt; ${e.impact}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(e.cost) detailHTML += `&lt;div style="margin-bottom:6px; color:#d99900;"&gt;&lt;em&gt;Tổn thất:&lt;/em&gt; ${e.cost}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.new_poss) tbHtml += `&lt;div style="margin-bottom:6px; color:#00756e;"&gt;&lt;strong&gt;Khả năng mới muốn kiến tạo:&lt;/strong&gt; ${e.new_poss}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(e.action) detailHTML += `&lt;div style="color:#d99900;"&gt;&lt;strong&gt;Hành động có thể:&lt;/strong&gt; ${e.action}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tbHtml += `&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(e.mindset || e.skillset || e.toolset) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tbHtml += `&lt;tr&gt;&lt;td colspan="2" style="padding:15px 0 0 0;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;div style="background:#fffdf5; border:1px solid #fce8a4; padding:15px; border-radius: 4px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span style="font-size: 14px; color: #FDB913; font-weight: bold; text-transform: uppercase; display:block; margin-bottom:8px;"&gt;<span class="s1">💡</span> Bài Học Rút Ra:&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(e.mindset) tbHtml += `&lt;div style="margin-bottom:6px;"&gt;&lt;strong&gt;<span class="s1">🧠</span> Mindset:&lt;/strong&gt; ${e.mindset}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(e.skillset) tbHtml += `&lt;div style="margin-bottom:6px;"&gt;&lt;strong&gt;<span class="s1">🛠️</span> Skillset:&lt;/strong&gt; ${e.skillset}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(e.toolset) tbHtml += `&lt;div&gt;&lt;strong&gt;<span class="s1">🧰</span> Toolset:&lt;/strong&gt; ${e.toolset}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tbHtml += `&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>tbHtml += `&lt;/table&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return tbHtml;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const html = `&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;body{font-family:'Segoe UI',Arial,sans-serif;max-width:850px;margin:40px auto;color:#222;line-height:1.6;}h1{font-size:28px;text-align:center;color:#2B296D;margin-bottom:10px; text-transform: uppercase; letter-spacing: 1px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.sub{text-align:center;color:#57606a;font-size:15px;margin-bottom:45px;}hr{border:none;border-top:3px solid #00A79D;margin:35px 0;}&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/head&gt;&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;<span class="s1">📔</span> BẢN ĐỒ NĂNG LƯỢNG Ý THỨC&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p class="sub"&gt;Xuất ngày ${dateStr}<span class="Apple-converted-space">  </span>·<span class="Apple-converted-space">  </span>Tổng cộng: ${currentFilteredEntries.length} khoảng lặng được ghi nhận&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;hr/&gt;${rows}&lt;/body&gt;&lt;/html&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const blob = new Blob(['\ufeff' + html], { type: 'application/msword;charset=utf-8' });</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>a.href = url; a.download = `BanDoNangLuong_${new Date().toISOString().split('T')[0]}.doc`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.body.appendChild(a); a.click();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(() =&gt; { URL.revokeObjectURL(url); document.body.removeChild(a); }, 1000);</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.backupJSON = function() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(entries.length === 0){ window.showModal("Chưa có dữ liệu để sao lưu!"); return; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({entries: entries}));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const downloadAnchorNode = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>downloadAnchorNode.setAttribute("href", dataStr);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>downloadAnchorNode.setAttribute("download", "NhatKy_BanDoYThuc_SaoLuu.json");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.body.appendChild(downloadAnchorNode);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>downloadAnchorNode.click();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>downloadAnchorNode.remove();</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">window.restoreJSON = function(event) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const file = event.target.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!file) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const statusEl = document.getElementById('restore-status');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>statusEl.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>statusEl.textContent = '<span class="s1">⏳</span> Đang khôi phục...';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>statusEl.style.color = '#FDB913';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>reader.onload = function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const imported = JSON.parse(e.target.result);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(imported &amp;&amp; imported.entries) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const existingIds = new Set(entries.map(ent =&gt; ent.id));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let newCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>imported.entries.forEach(impEnt =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if(!existingIds.has(impEnt.id)) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>entries.push(impEnt);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>newCount++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>entries.forEach(normalizeDateTime);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const getTs = e =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const d = e.date || '1970-01-01';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const t = e.time || '00:00';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return new Date(`${d}T${t}:00`).getTime();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>entries.sort((a, b) =&gt; getTs(b) - getTs(a));</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveOffline();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>window.renderList();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>statusEl.textContent = `<span class="s1">✅</span> Đã khôi phục thành công ${newCount} bản ghi mới!`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>statusEl.style.color = '#00A79D';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>throw new Error("Invalid format");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch(err) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>statusEl.textContent = '<span class="s1">❌</span> Lỗi: File không đúng định dạng!';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>statusEl.style.color = '#f85149';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>reader.readAsText(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>event.target.value = '';</p>
+<p class="p1">};</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
